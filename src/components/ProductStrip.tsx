@@ -34,6 +34,10 @@ export const productsData: ProductItem[] = [
         image: '/images/catalog/onion.jpg',
         description: 'Fresh, carefully sorted onions selected for export quality.',
         category: 'Fresh Vegetables',
+        imageCredit: 'Anja (resized)',
+        imageCreditUrl: 'https://commons.wikimedia.org/wiki/File:Three_whole_red_onions.jpg',
+        imageLicense: 'CC BY-SA 4.0',
+        imageLicenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     },
     {
         id: 'potato',
@@ -41,6 +45,10 @@ export const productsData: ProductItem[] = [
         image: '/images/catalog/potato.jpg',
         description: 'Farm-fresh potatoes graded for size and quality.',
         category: 'Fresh Vegetables',
+        imageCredit: 'HaJunkiyada (resized)',
+        imageCreditUrl: 'https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Potatoes_from_San_Francisco_farmers_market.jpg',
+        imageLicense: 'CC BY-SA 4.0',
+        imageLicenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     },
     {
         id: 'tomato',
@@ -48,6 +56,10 @@ export const productsData: ProductItem[] = [
         image: '/images/catalog/tomato.jpg',
         description: 'Fresh red tomatoes handled with care from farm to shipment.',
         category: 'Fresh Vegetables',
+        imageCredit: 'Francisco Anzola (resized)',
+        imageCreditUrl: 'https://commons.wikimedia.org/wiki/File:Fresh_Tomatoes_(211109821).jpeg',
+        imageLicense: 'CC BY 3.0',
+        imageLicenseUrl: 'https://creativecommons.org/licenses/by/3.0',
     },
     {
         id: 'drumstick',
