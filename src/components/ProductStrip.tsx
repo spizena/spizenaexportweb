@@ -336,22 +336,22 @@ export const ProductStrip: React.FC<ProductStripProps> = ({ onSelectProduct }) =
     const CategoryIcon = category.Icon;
 
     return (
-        <section id="products" className="border-y border-slate-200 bg-slate-50 py-10 sm:py-14">
+        <section id="products" className="border-y border-emerald-100 bg-gradient-to-b from-white via-emerald-50/30 to-white py-10 sm:py-14">
             <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
                 <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <span className="text-xs font-black uppercase tracking-[0.2em] text-spizena-orange-600">
+                        <span className="text-xs font-black uppercase tracking-[0.2em] text-spizena-green-600">
                             Our product range
                         </span>
-                        <h2 className="mt-1 text-3xl font-black tracking-tight text-spizena-blue-900 sm:text-4xl">
+                        <h2 className="mt-1 text-3xl font-black tracking-tight text-spizena-green-900 sm:text-4xl">
                             Fresh from India
                         </h2>
                         <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600">
                             Browse our export products by category. Select any item to see its details.
                         </p>
                     </div>
-                    <div className="inline-flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-800 ring-1 ring-emerald-200">
-                        <Leaf className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                    <div className="inline-flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-4 py-2 text-xs font-bold text-spizena-green-700 ring-1 ring-emerald-200 shadow-sm">
+                        <Leaf className="h-4 w-4 text-spizena-green-600" aria-hidden="true" />
                         Farm-sourced • Export-ready
                     </div>
                 </div>
@@ -372,14 +372,14 @@ export const ProductStrip: React.FC<ProductStripProps> = ({ onSelectProduct }) =
                                 role="tab"
                                 aria-selected={selected}
                                 onClick={() => setSelectedCategory(categoryName)}
-                                className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-bold transition-colors ${
+                                className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-bold transition-all duration-300 ${
                                     selected
-                                        ? 'border-spizena-blue-900 bg-spizena-blue-900 text-white shadow-md'
-                                        : 'border-slate-200 bg-white text-slate-700 hover:border-spizena-orange-400 hover:text-spizena-orange-600'
+                                        ? 'border-spizena-green-600 bg-gradient-to-r from-spizena-green-600 to-spizena-green-700 text-white shadow-md'
+                                        : 'border-emerald-200 bg-white text-slate-700 hover:border-spizena-green-500 hover:bg-spizena-green-50 hover:text-spizena-green-700'
                                 }`}
                             >
                                 {categoryName}
-                                <span className={`rounded-full px-2 py-0.5 text-xs ${selected ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                                <span className={`rounded-full px-2 py-0.5 text-xs ${selected ? 'bg-spizena-yellow-400 text-spizena-green-900 font-black' : 'bg-emerald-50 text-spizena-green-700'}`}>
                                     {count}
                                 </span>
                             </button>
@@ -391,17 +391,17 @@ export const ProductStrip: React.FC<ProductStripProps> = ({ onSelectProduct }) =
                     id="product-category-panel"
                     role="tabpanel"
                     aria-label={selectedCategory}
-                    className="overflow-hidden rounded-3xl bg-gradient-to-br from-spizena-blue-900 via-spizena-blue-800 to-emerald-950 p-4 shadow-xl sm:p-6 lg:p-8"
+                    className="overflow-hidden rounded-3xl bg-gradient-to-br from-spizena-green-900 via-spizena-green-800 to-emerald-950 p-4 shadow-xl border border-spizena-yellow-400/25 sm:p-6 lg:p-8"
                 >
                     <div className="mb-5 flex items-center justify-between gap-4 border-b border-white/15 pb-4 sm:mb-6">
                         <div>
-                            <div className="mb-1 flex items-center gap-2 text-xs font-bold text-amber-200 sm:text-sm">
+                            <div className="mb-1 flex items-center gap-2 text-xs font-bold text-spizena-yellow-400 sm:text-sm">
                                 <CategoryIcon className="h-4 w-4" aria-hidden="true" />
                                 {category.subtitle}
                             </div>
                             <h3 className="text-2xl font-black text-white sm:text-3xl">{selectedCategory}</h3>
                         </div>
-                        <span className="hidden rounded-full border border-amber-300/80 px-3 py-2 text-center text-[10px] font-black uppercase tracking-wider text-amber-200 sm:inline-flex sm:text-xs">
+                        <span className="hidden rounded-full border border-spizena-yellow-400/70 bg-spizena-yellow-400/10 px-3.5 py-1.5 text-center text-[10px] font-black uppercase tracking-wider text-spizena-yellow-400 sm:inline-flex sm:text-xs">
                             {visibleProducts.length === 10 ? 'Top 10' : `${visibleProducts.length} products`}
                         </span>
                     </div>
@@ -410,36 +410,38 @@ export const ProductStrip: React.FC<ProductStripProps> = ({ onSelectProduct }) =
                         {visibleProducts.map((product, index) => (
                             <article
                                 key={product.id}
-                                className="group overflow-hidden rounded-2xl bg-white text-left shadow-md ring-1 ring-white/30 transition duration-300 hover:-translate-y-1 hover:shadow-2xl"
+                                className="group overflow-hidden rounded-2xl bg-white text-left shadow-md ring-1 ring-emerald-200/40 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:ring-spizena-yellow-400/70 motion-reduce:transform-none"
                             >
                                 <button
                                     type="button"
                                     onClick={() => onSelectProduct?.(product)}
                                     aria-label={`View ${product.name} details`}
-                                    className="block w-full text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-amber-300"
+                                    className="block w-full text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-spizena-yellow-400"
                                 >
-                                    <div className="relative aspect-[4/3] overflow-hidden bg-amber-50">
+                                    <div className="relative aspect-[4/3] overflow-hidden bg-emerald-50">
                                         <ProductImage
                                             src={product.image}
                                             alt={product.name}
                                             loading="lazy"
                                             sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
                                         />
-                                        <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-1 text-[10px] font-black text-spizena-blue-900 shadow-sm">
+                                        <span className="absolute left-2 top-2 rounded-full bg-spizena-green-700/90 px-2 py-0.5 text-[10px] font-black text-spizena-yellow-400 shadow-sm backdrop-blur-sm">
                                             {String(index + 1).padStart(2, '0')}
                                         </span>
                                     </div>
-                                    <span className="flex min-h-12 items-center justify-between gap-2 bg-white px-3 py-2.5 text-xs font-extrabold text-slate-900 sm:text-sm">
+                                    <span className="flex min-h-12 items-center justify-between gap-2 bg-white px-3 py-2.5 text-xs font-extrabold text-spizena-green-900 sm:text-sm">
                                         <span>{product.name}</span>
-                                        <ArrowUpRight className="h-4 w-4 shrink-0 text-spizena-orange-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                                        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-spizena-green-700 transition-all duration-300 group-hover:bg-spizena-yellow-400 group-hover:text-spizena-green-900">
+                                            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                                        </span>
                                     </span>
                                 </button>
                                 {product.imageCredit && product.imageCreditUrl && product.imageLicense && product.imageLicenseUrl && (
                                     <p className="px-3 pb-2 text-[9px] leading-tight text-slate-500">
-                                        Photo: <a href={product.imageCreditUrl} target="_blank" rel="noreferrer" className="underline hover:text-spizena-orange-600">{product.imageCredit}</a>
+                                        Photo: <a href={product.imageCreditUrl} target="_blank" rel="noreferrer" className="underline hover:text-spizena-green-600">{product.imageCredit}</a>
                                         {' · '}
-                                        <a href={product.imageLicenseUrl} target="_blank" rel="noreferrer" className="underline hover:text-spizena-orange-600">{product.imageLicense}</a>
+                                        <a href={product.imageLicenseUrl} target="_blank" rel="noreferrer" className="underline hover:text-spizena-green-600">{product.imageLicense}</a>
                                     </p>
                                 )}
                             </article>

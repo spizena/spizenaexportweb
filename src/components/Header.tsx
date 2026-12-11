@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Logo } from './Logo';
-import { Search, ChevronDown, Menu, X, Leaf } from 'lucide-react';
+import { Search, ChevronDown, Menu, X, Leaf, Home } from 'lucide-react';
 
 interface HeaderProps {
     onOpenQuoteModal: () => void;
@@ -45,7 +45,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onOpenSearchMo
     ];
 
     return (
-        <header className={`sticky top-0 z-50 bg-white transition-all duration-300 ${isScrolled ? 'shadow-md py-2.5' : 'py-3.5 border-b border-slate-100'
+        <header className={`sticky top-0 z-50 bg-white/95 backdrop-blur-md transition-all duration-300 ${isScrolled ? 'shadow-md py-2.5 border-b border-emerald-100' : 'py-3.5 border-b border-emerald-100/80'
             }`}>
             <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between gap-4">
@@ -54,30 +54,33 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onOpenSearchMo
                     <Logo />
 
                     {/* Navigation Links (Desktop) */}
-                    <nav className="hidden xl:flex items-center gap-6 text-[15px] font-semibold text-slate-700">
+                    <nav className="hidden xl:flex items-center gap-1.5 text-[14px] font-semibold text-slate-700 bg-slate-50/90 px-2 py-1.5 rounded-full border border-slate-200/70">
                         {navItems.map((item) => (
                             <div key={item.name} className="relative group">
                                 {item.hasDropdown ? (
                                     <button
+                                        type="button"
                                         onClick={() => setIsProductsDropdownOpen(!isProductsDropdownOpen)}
                                         onMouseEnter={() => setIsProductsDropdownOpen(true)}
-                                        className={`flex items-center gap-1 hover:text-spizena-orange-500 transition-colors py-2 ${activeNav === item.name ? 'text-spizena-orange-500 font-bold' : ''
+                                        className={`flex items-center gap-1 rounded-full px-3.5 py-1.5 transition-all duration-200 ${activeNav === item.name
+                                                ? 'bg-spizena-green-600 text-white font-bold shadow-sm'
+                                                : 'hover:bg-spizena-green-50 hover:text-spizena-green-700'
                                             }`}
                                     >
                                         {item.name}
-                                        <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180 text-slate-500" />
+                                        <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180 opacity-75" />
                                     </button>
                                 ) : (
                                     <a
                                         href={item.href}
                                         onClick={() => setActiveNav(item.name)}
-                                        className={`relative py-2 transition-colors hover:text-spizena-orange-500 ${activeNav === item.name ? 'text-spizena-orange-500 font-bold' : ''
+                                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-all duration-200 ${activeNav === item.name
+                                                ? 'bg-spizena-green-600 text-white font-bold shadow-sm'
+                                                : 'hover:bg-spizena-green-50 hover:text-spizena-green-700'
                                             }`}
                                     >
+                                        {item.name === 'Home' && <Home className="w-3.5 h-3.5" aria-hidden="true" />}
                                         {item.name}
-                                        {activeNav === item.name && (
-                                            <span className="absolute bottom-0 left-0 right-0 h-[3px] bg-spizena-orange-500 rounded-full" />
-                                        )}
                                     </a>
                                 )}
 
@@ -85,12 +88,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onOpenSearchMo
                                 {item.hasDropdown && (
                                     <div
                                         onMouseLeave={() => setIsProductsDropdownOpen(false)}
-                                        className={`absolute top-full left-0 w-64 bg-white rounded-xl shadow-xl border border-slate-100 py-3 transition-all duration-200 ${isProductsDropdownOpen
+                                        className={`absolute top-full left-0 mt-1 w-64 bg-white rounded-2xl shadow-xl border border-emerald-100 py-3 transition-all duration-200 ${isProductsDropdownOpen
                                                 ? 'opacity-100 visible translate-y-1'
                                                 : 'opacity-0 invisible translate-y-3'
                                             }`}
                                     >
-                                        <div className="px-4 py-2 border-b border-slate-100 text-xs font-bold text-slate-400 uppercase tracking-wider">
+                                        <div className="px-4 py-2 border-b border-emerald-50 text-xs font-bold text-spizena-green-600 uppercase tracking-wider">
                                             Product Portfolio
                                         </div>
                                         {productCategories.map((prod) => (
@@ -98,7 +101,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onOpenSearchMo
                                                 key={prod}
                                                 href="#products"
                                                 onClick={() => setIsProductsDropdownOpen(false)}
-                                                className="block px-4 py-2 text-sm text-slate-700 hover:bg-amber-50 hover:text-spizena-orange-600 font-medium transition-colors"
+                                                className="block px-4 py-2 text-sm text-slate-700 hover:bg-spizena-green-50 hover:text-spizena-green-700 font-medium transition-colors"
                                             >
                                                 {prod}
                                             </a>
@@ -110,23 +113,26 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onOpenSearchMo
                     </nav>
 
                     {/* Right Actions: Search + Get a Quote + Handwritten Badge */}
-                    <div className="hidden lg:flex items-center gap-4">
+                    <div className="hidden lg:flex items-center gap-3">
                         {/* Search Icon */}
                         <button
+                            type="button"
                             onClick={onOpenSearchModal}
-                            className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:text-spizena-orange-500 hover:border-spizena-orange-400 hover:bg-amber-50/50 transition-all shadow-sm"
+                            className="w-10 h-10 rounded-full border border-emerald-200 bg-white flex items-center justify-center text-spizena-green-700 hover:text-spizena-green-800 hover:border-spizena-yellow-400 hover:bg-spizena-green-50 transition-all shadow-sm"
                             title="Search Spices & Products"
+                            aria-label="Search Spices & Products"
                         >
                             <Search className="w-4 h-4" />
                         </button>
 
                         {/* Get a Quote Button */}
                         <button
+                            type="button"
                             onClick={onOpenQuoteModal}
-                            className="bg-gradient-to-r from-spizena-orange-500 to-spizena-orange-600 text-white px-5 py-2.5 rounded-full font-bold text-sm hover:shadow-hero-btn hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2"
+                            className="bg-gradient-to-r from-spizena-green-600 to-spizena-green-700 text-white px-5 py-2.5 rounded-full font-bold text-sm hover:from-spizena-green-500 hover:to-spizena-green-600 hover:shadow-green-glow hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2 border border-spizena-yellow-400/40 motion-reduce:transform-none"
                         >
                             <span>Get a Quote</span>
-                            <span className="text-base leading-none">→</span>
+                            <span className="text-base leading-none text-spizena-yellow-400">→</span>
                         </button>
 
                         {/* Handwritten Script Badge (Far Right) */}
@@ -147,14 +153,18 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onOpenSearchMo
                     {/* Mobile Menu Toggle Button */}
                     <div className="flex xl:hidden items-center gap-2">
                         <button
+                            type="button"
                             onClick={onOpenSearchModal}
-                            className="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600"
+                            aria-label="Search Products"
+                            className="w-9 h-9 rounded-full border border-emerald-200 flex items-center justify-center text-spizena-green-700"
                         >
                             <Search className="w-4 h-4" />
                         </button>
                         <button
+                            type="button"
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                            className="p-2 text-slate-700 hover:text-spizena-orange-500 focus:outline-none"
+                            aria-label="Toggle Menu"
+                            className="p-2 text-slate-700 hover:text-spizena-green-600 focus:outline-none"
                         >
                             {isMobileMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
                         </button>
@@ -164,7 +174,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onOpenSearchMo
 
             {/* Mobile Drawer Navigation */}
             {isMobileMenuOpen && (
-                <div className="xl:hidden bg-white border-t border-slate-100 shadow-xl px-4 pt-3 pb-6 space-y-3 animate-fadeIn">
+                <div className="xl:hidden bg-white border-t border-emerald-100 shadow-xl px-4 pt-3 pb-6 space-y-2 animate-fadeIn">
                     {navItems.map((item) => (
                         <a
                             key={item.name}
@@ -173,7 +183,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onOpenSearchMo
                                 setActiveNav(item.name);
                                 setIsMobileMenuOpen(false);
                             }}
-                            className={`block py-2 text-base font-semibold border-b border-slate-100 ${activeNav === item.name ? 'text-spizena-orange-500' : 'text-slate-700'
+                            className={`block py-2.5 px-3 rounded-xl text-base font-semibold transition-colors ${activeNav === item.name
+                                    ? 'bg-spizena-green-600 text-white'
+                                    : 'text-slate-700 hover:bg-spizena-green-50 hover:text-spizena-green-700'
                                 }`}
                         >
                             {item.name}
@@ -181,14 +193,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onOpenSearchMo
                     ))}
                     <div className="pt-2 flex flex-col gap-3">
                         <button
+                            type="button"
                             onClick={() => {
                                 setIsMobileMenuOpen(false);
                                 onOpenQuoteModal();
                             }}
-                            className="w-full bg-spizena-orange-500 text-white py-3 rounded-full font-bold text-center shadow-md flex items-center justify-center gap-2"
+                            className="w-full bg-gradient-to-r from-spizena-green-600 to-spizena-green-700 text-white py-3 rounded-full font-bold text-center shadow-md flex items-center justify-center gap-2"
                         >
                             <span>Get a Quote</span>
-                            <span>→</span>
+                            <span className="text-spizena-yellow-400">→</span>
                         </button>
                     </div>
                 </div>

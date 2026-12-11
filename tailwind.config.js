@@ -30,8 +30,13 @@ export default {
             500: '#ffc107',
           },
           green: {
+            50: '#f0fdf4',
+            100: '#dcfce7',
             500: '#2e7d32',
             600: '#1b5e20',
+            700: '#14532d',
+            800: '#0f3d20',
+            900: '#082614',
             accent: '#5cb85c',
           }
         }
@@ -42,7 +47,9 @@ export default {
       },
       boxShadow: {
         'card': '0 4px 20px -2px rgba(15, 43, 72, 0.08)',
-        'hero-btn': '0 8px 25px -4px rgba(245, 130, 32, 0.5)',
+        'hero-btn': '0 8px 25px -4px rgba(245, 130, 32, 0.45)',
+        'green-glow': '0 10px 30px -5px rgba(27, 94, 32, 0.35)',
+        'gold-glow': '0 8px 25px -4px rgba(255, 193, 7, 0.45)',
       }
     },
   },

@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ProductStrip, ProductItem } from './components/ProductStrip';
 import { TrustBar } from './components/TrustBar';
+import { VideoShowcase } from './components/VideoShowcase';
 import { AboutSection } from './components/AboutSection';
 import { GlobalMarkets } from './components/GlobalMarkets';
 import { WhyChooseUs } from './components/WhyChooseUs';
@@ -16,9 +18,19 @@ export function App() {
     const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
     const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
     const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
+    const shouldReduceMotion = useReducedMotion();
+
+    const revealProps = shouldReduceMotion
+        ? {}
+        : {
+              initial: { opacity: 0, y: 18 },
+              whileInView: { opacity: 1, y: 0 },
+              viewport: { once: true, amount: 0.12 },
+              transition: { duration: 0.5, ease: 'easeOut' as const },
+          };
 
     return (
-        <div className="min-h-screen bg-slate-50 flex flex-col antialiased text-slate-900 font-sans selection:bg-spizena-orange-500 selection:text-white">
+        <div className="min-h-screen bg-slate-50 flex flex-col antialiased text-slate-900 font-sans selection:bg-spizena-green-600 selection:text-white overflow-x-hidden">
 
             {/* Header / Navigation */}
             <Header
@@ -42,15 +54,22 @@ export function App() {
                 />
 
                 {/* Product Strip ("OUR PREMIUM PRODUCTS") */}
-                <ProductStrip
-                    onSelectProduct={(product) => setSelectedProduct(product)}
-                />
+                <motion.div {...revealProps}>
+                    <ProductStrip
+                        onSelectProduct={(product) => setSelectedProduct(product)}
+                    />
+                </motion.div>
 
                 {/* Trust / USP Bar */}
                 <TrustBar />
 
+                {/* Watch Our Products in Action (Vegetable Promotional Video Reel) */}
+                <motion.div {...revealProps}>
+                    <VideoShowcase />
+                </motion.div>
+
                 {/* 3-Column Feature Grid: About Spizena | Global Markets | Why Choose Us */}
-                <section className="py-10 bg-white border-b border-slate-200/60">
+                <motion.section {...revealProps} className="py-10 bg-white border-b border-emerald-100">
                     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
 
@@ -70,15 +89,15 @@ export function App() {
 
                         </div>
                     </div>
-                </section>
+                </motion.section>
 
-                <section id="process" className="bg-slate-50 py-14 sm:py-16">
+                <motion.section {...revealProps} id="process" className="bg-gradient-to-b from-emerald-50/40 to-white py-14 sm:py-16">
                     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="max-w-2xl mx-auto text-center mb-10">
-                            <span className="text-xs font-black uppercase tracking-[0.2em] text-spizena-orange-600">
+                            <span className="text-xs font-black uppercase tracking-[0.2em] text-spizena-green-600">
                                 From farm to destination
                             </span>
-                            <h2 className="mt-2 text-3xl sm:text-4xl font-black tracking-tight text-spizena-blue-900">
+                            <h2 className="mt-2 text-3xl sm:text-4xl font-black tracking-tight text-spizena-green-900">
                                 A clear, quality-first export process
                             </h2>
                             <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
@@ -111,16 +130,19 @@ export function App() {
                             ].map((step, index) => {
                                 const Icon = step.icon;
                                 return (
-                                    <article key={step.title} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+                                    <article
+                                        key={step.title}
+                                        className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-spizena-yellow-400/70 hover:shadow-xl motion-reduce:transform-none"
+                                    >
                                         <div className="flex items-center justify-between">
-                                            <span className="text-xs font-black tracking-widest text-spizena-orange-600">
+                                            <span className="text-xs font-black tracking-widest text-spizena-green-600">
                                                 STEP 0{index + 1}
                                             </span>
-                                            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-spizena-blue-50 text-spizena-blue-700">
+                                            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-spizena-green-600 border border-emerald-100">
                                                 <Icon className="h-5 w-5" aria-hidden="true" />
                                             </span>
                                         </div>
-                                        <h3 className="mt-4 text-base font-extrabold text-spizena-blue-900">{step.title}</h3>
+                                        <h3 className="mt-4 text-base font-extrabold text-spizena-green-900">{step.title}</h3>
                                         <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.description}</p>
                                     </article>
                                 );
@@ -129,18 +151,19 @@ export function App() {
 
                         <div className="mt-8 text-center">
                             <button
+                                type="button"
                                 onClick={() => setIsQuoteModalOpen(true)}
-                                className="rounded-full bg-spizena-orange-500 px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-spizena-orange-600"
+                                className="rounded-full bg-gradient-to-r from-spizena-green-600 to-spizena-green-700 px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-300 hover:from-spizena-green-500 hover:to-spizena-green-600 hover:shadow-green-glow"
                             >
                                 Discuss your order
                             </button>
                         </div>
                     </div>
-                </section>
+                </motion.section>
 
             </main>
 
-            {/* Dark Navy Footer */}
+            {/* Dark Green Footer */}
             <Footer />
 
             {/* Modals */}
